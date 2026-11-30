@@ -124,6 +124,21 @@ describe('router.options.sensitive', () => {
   })
 })
 
+describe('router.options.caseSensitive', () => {
+  it('defaults to `sensitive`', async () => {
+    expect((await resolveConfig({})).router.options.caseSensitive).toBe(true)
+    expect((await resolveConfig({ router: { options: { sensitive: false } } })).router.options.caseSensitive).toBe(false)
+    expect((await resolveConfig({ router: { options: { sensitive: false, caseSensitive: true } } })).router.options.caseSensitive).toBe(true)
+  })
+})
+
+describe('router.options.trailingSlash', () => {
+  it('defaults to `never`', async () => {
+    expect((await resolveConfig({})).router.options.trailingSlash).toBe('never')
+    expect((await resolveConfig({ router: { options: { trailingSlash: 'ignore' } } })).router.options.trailingSlash).toBe('ignore')
+  })
+})
+
 describe('devServer', () => {
   afterEach(() => {
     vi.unstubAllEnvs()
